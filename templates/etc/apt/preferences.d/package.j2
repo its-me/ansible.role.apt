@@ -9,10 +9,9 @@ Package: {{ pkg[0] }}
 Pin: version {{ pkg[1] }}
 Pin-Priority: 1001
 {% else %}
-{%  if apt_repo is string %}
-Pin: origin {{ apt_path.split(' ')[1] | urlsplit('hostname') }}
-{%  else %}
-Pin: origin {{ apt_path[0].split(' ')[1] | urlsplit('hostname') }}
-{%  endif %}
+{#  first URI of the repository, skipping deb type and [options] #}
+{%  set repo_line = apt_path if apt_path is string else apt_path[0] %}
+{%  set repo_uri = repo_line.split() | select('search', '://') | first %}
+Pin: origin {{ repo_uri | urlsplit('hostname') }}
 Pin-Priority: 999
 {% endif %}
