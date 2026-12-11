@@ -1,0 +1,12 @@
+Types: deb deb-src
+URIs: {{ apt_mirror_main }}/debian
+Suites: {{ ansible_distribution_release }}{% if ansible_distribution_major_version | int >= apt_latest_supported_debian | int %} {{ ansible_distribution_release }}-updates{% endif %}
+
+Components: main contrib non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb deb-src
+URIs: {{ apt_mirror_security }}/debian-security
+Suites: {{ ansible_distribution_release }}-security
+Components: main contrib non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
