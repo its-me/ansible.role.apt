@@ -1,3 +1,4 @@
+# {{ ansible_managed }}, last change: {{ template_mtime.strftime('%Y-%m-%d %H:%M:%S') }}
 Types: deb deb-src
 URIs: {{ apt_mirror_main }}/debian
 Suites: {{ ansible_distribution_release }}{% if ansible_distribution_major_version | int >= apt_latest_supported_debian | int %} {{ ansible_distribution_release }}-updates{% endif %}
