@@ -11,7 +11,7 @@
     mode: '0644'
     force: true
   become: true
-  register: _sources_list
+  register: apt_sources_list
   tags: ['apt', 'sources']
 
 - name: Remove legacy sources.list replaced by debian.sources
@@ -19,7 +19,7 @@
     path: /etc/apt/sources.list
     state: absent
   become: true
-  register: _legacy_sources_list
+  register: apt_legacy_sources_list
   tags: ['apt', 'sources']
 
 - name: Add allow for expired key of release {{ ansible_distribution_major_version }}
@@ -51,7 +51,7 @@
 - name: Check apt_repo variable
   ansible.builtin.fail:
     msg: 'You must define {{ apt_repo }} in apt_all or apt_env'
-  when: apt_repo | default('', true) | length > 0 and apt[apt_repo] is undefined
+  when: apt_repo | default('', true) | length > 0 and apt_repos[apt_repo] is undefined
 
 - name: Adding apt key
   become: true
@@ -111,13 +111,13 @@
         owner: root
         group: root
         mode: '0644'
-      register: _new_repository
+      register: apt_new_repository
 
 - name: Update packages database
   ansible.builtin.apt:
     update_cache: true
   become: true
-  when: _sources_list.changed or _legacy_sources_list.changed or _new_repository.changed
+  when: apt_sources_list.changed or apt_legacy_sources_list.changed or apt_new_repository.changed
   tags: ['apt', 'update']
 
 

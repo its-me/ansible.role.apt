@@ -4,13 +4,13 @@
 
 apt_all: {}
 apt_env: {}
-apt: '{{ apt_all | combine(apt_env, recursive=True) }}'
+apt_repos: '{{ apt_all | combine(apt_env, recursive=True) }}'
 
 # repository name defined in apt_all and apt_env
 apt_repo:
 
-apt_path: '{{ apt[apt_repo].repo if (apt[apt_repo] is defined and apt[apt_repo].repo is defined) else "" }}'
-apt_key: '{{ apt[apt_repo].key.split("=") if (apt[apt_repo] is defined and apt[apt_repo].key is defined) else [] }}'
+apt_path: '{{ apt_repos[apt_repo].repo if (apt_repos[apt_repo] is defined and apt_repos[apt_repo].repo is defined) else "" }}'
+apt_key: '{{ apt_repos[apt_repo].key.split("=") if (apt_repos[apt_repo] is defined and apt_repos[apt_repo].key is defined) else [] }}'
 
 # keyring for apt_repo, referenced with signed-by in its sources entry
 apt_keyrings_dir: /etc/apt/keyrings
