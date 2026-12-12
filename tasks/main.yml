@@ -36,14 +36,21 @@
 
 - name: Add settings for recommended and suggested packages
   ansible.builtin.template:
-    src: etc/apt/apt.conf.d/99recommends.j2
-    dest: /etc/apt/apt.conf.d/99recommends
+    src: etc/apt/apt.conf.d/99-recommends.j2
+    dest: /etc/apt/apt.conf.d/99-recommends
     owner: root
     group: root
     mode: '0644'
     force: true
   become: true
   when: apt_install_recommends is defined or apt_install_suggests is defined
+  tags: ['apt', 'recommends']
+
+- name: Remove settings for recommended and suggested packages with old name
+  ansible.builtin.file:
+    path: /etc/apt/apt.conf.d/99recommends
+    state: absent
+  become: true
   tags: ['apt', 'recommends']
 
 
