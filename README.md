@@ -94,3 +94,7 @@ Packages installed with `apt_repo` set are pinned to that repository's host (pri
 | `update` | Package database update |
 | `pin` | Pinning |
 | `packages`, `install` | Pinning and installing packages |
+
+## License
+
+[GPL-3.0-or-later](LICENSE)
