@@ -1,9 +1,10 @@
 ---
+# apt meta
+
+
 galaxy_info:
   standalone: false
   role_name: apt
   namespace: its_me
   author: Sergey Kanafyev
   description: Manages APT on Debian - repositories, keys, pinning and package installation
-
-dependencies: []
