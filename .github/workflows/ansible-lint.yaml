@@ -14,5 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Run ansible-lint
-        run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/its-me/ansible:lint
+      - uses: its-me/action.ansible.lint@v0
