@@ -25,7 +25,7 @@
 - name: Add allow for expired key of release {{ ansible_distribution_major_version }}
   ansible.builtin.copy:
     content: 'Acquire::Check-Valid-Until false;'
-    dest: /etc/apt/apt.conf.d/99allowexpired
+    dest: /etc/apt/apt.conf.d/99-allowexpired
     owner: root
     group: root
     mode: '0644'
