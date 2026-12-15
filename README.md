@@ -34,7 +34,7 @@ Each repository has a `repo` (one or more APT source lines) and an optional `key
 ```yaml
 apt_all:
   repo_name:
-    repo: deb https://example.com/debian {{ ansible_distribution_release }} main
+    repo: deb https://example.com/debian {{ ansible_facts['distribution_release'] }} main
     key: https://example.com/debian/key.asc
 ```
 
@@ -45,7 +45,7 @@ Debian backports, which needs no key:
 ```yaml
 apt_all:
   backports:
-    repo: deb http://deb.debian.org/debian {{ ansible_distribution_release }}-backports main contrib non-free-firmware
+    repo: deb http://deb.debian.org/debian {{ ansible_facts['distribution_release'] }}-backports main contrib non-free-firmware
 ```
 
 Override a repository for an environment or host:
@@ -53,7 +53,7 @@ Override a repository for an environment or host:
 ```yaml
 apt_env:
   repo_name:
-    repo: deb https://mirror.example.com/debian {{ ansible_distribution_release }} main
+    repo: deb https://mirror.example.com/debian {{ ansible_facts['distribution_release'] }} main
 ```
 
 ## Usage

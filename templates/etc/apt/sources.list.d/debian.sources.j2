@@ -1,13 +1,13 @@
 # {{ ansible_managed }}, last change: {{ template_mtime.strftime('%Y-%m-%d %H:%M:%S') }}
 Types: deb deb-src
 URIs: {{ apt_mirror_main }}/debian
-Suites: {{ ansible_distribution_release }}{% if ansible_distribution_major_version | int >= apt_latest_supported_debian | int %} {{ ansible_distribution_release }}-updates{% endif %}
+Suites: {{ ansible_facts['distribution_release'] }}{% if ansible_facts['distribution_major_version'] | int >= apt_latest_supported_debian | int %} {{ ansible_facts['distribution_release'] }}-updates{% endif %}
 
 Components: main contrib non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
 Types: deb deb-src
 URIs: {{ apt_mirror_security }}/debian-security
-Suites: {{ ansible_distribution_release }}-security
+Suites: {{ ansible_facts['distribution_release'] }}-security
 Components: main contrib non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

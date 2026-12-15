@@ -2,7 +2,7 @@
 # apt tasks
 
 
-- name: Add debian.sources for {{ ansible_distribution }}
+- name: Add debian.sources for {{ ansible_facts['distribution'] }}
   ansible.builtin.template:
     src: etc/apt/sources.list.d/debian.sources.j2
     dest: /etc/apt/sources.list.d/debian.sources
@@ -22,7 +22,7 @@
   register: apt_legacy_sources_list
   tags: ['apt', 'sources']
 
-- name: Add allow for expired key of release {{ ansible_distribution_major_version }}
+- name: Add allow for expired key of release {{ ansible_facts['distribution_major_version'] }}
   ansible.builtin.copy:
     content: 'Acquire::Check-Valid-Until false;'
     dest: /etc/apt/apt.conf.d/99-allowexpired
@@ -31,7 +31,7 @@
     mode: '0644'
     force: true
   become: true
-  when: ansible_distribution_major_version | int < apt_latest_supported_debian|int
+  when: ansible_facts['distribution_major_version'] | int < apt_latest_supported_debian | int
   tags: ['apt', 'sources']
 
 - name: Add settings for recommended and suggested packages
