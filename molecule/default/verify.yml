@@ -1,0 +1,45 @@
+---
+# apt molecule verify
+
+
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Read installed packages
+      ansible.builtin.package_facts:
+
+    - name: Read files
+      ansible.builtin.slurp:
+        src: '{{ item }}'
+      register: apt_verify_files
+      loop:
+        - /etc/apt/sources.list.d/debian.sources
+        - /etc/apt/apt.conf.d/99-recommends
+        - /etc/apt/sources.list.d/github-cli.list
+        - /etc/apt/preferences.d/gh
+        - /etc/apt/preferences.d/hello
+
+    - name: Check removed sources.list and key
+      ansible.builtin.stat:
+        path: '{{ item }}'
+      register: apt_verify_stat
+      loop:
+        - /etc/apt/sources.list
+        - /etc/apt/keyrings/github-cli.gpg
+
+    - name: Check sources, settings, repository, pins and packages
+      vars:
+        content: '{{ apt_verify_files.results | map(attribute="content") | map("b64decode") | list }}'
+      ansible.builtin.assert:
+        that:
+          - "'Suites: ' ~ ansible_facts['distribution_release'] ~ ' ' ~ ansible_facts['distribution_release'] ~ '-updates' in content[0]"
+          - "'Suites: ' ~ ansible_facts['distribution_release'] ~ '-security' in content[0]"
+          - "'APT::Install-Recommends \"false\";' in content[1]"
+          - content[2] == 'deb [signed-by=/etc/apt/keyrings/github-cli.gpg] https://cli.github.com/packages stable main'
+          - "'Pin: origin cli.github.com' in content[3] and 'Pin-Priority: 999' in content[3]"
+          - "'Pin: version 2.10*' in content[4] and 'Pin-Priority: 1001' in content[4]"
+          - not apt_verify_stat.results[0].stat.exists
+          - apt_verify_stat.results[1].stat.exists
+          - "'tree' in ansible_facts['packages']"
+          - "'gh' in ansible_facts['packages']"
+          - "'hello' not in ansible_facts['packages']"

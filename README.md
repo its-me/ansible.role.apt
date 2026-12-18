@@ -95,6 +95,14 @@ Packages installed with `apt_repo` set are pinned to that repository's host (pri
 | `pin` | Pinning |
 | `packages`, `install` | Pinning and installing packages |
 
+## Testing
+
+The Molecule scenario in `molecule/default` runs the role in an unprivileged Debian container. It installs a Debian package, adds the GitHub CLI repository with its key and installs from it, pins a version, checks that a second run changes nothing and verifies the sources, settings, pins and packages:
+
+```bash
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp ghcr.io/its-me/ansible:molecule test
+```
+
 ## License
 
 [GPL-3.0-or-later](LICENSE)

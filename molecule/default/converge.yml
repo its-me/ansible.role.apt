@@ -1,0 +1,24 @@
+---
+# apt molecule converge
+
+
+- name: Converge
+  hosts: all
+  vars:
+    apt_all:
+      github-cli:
+        repo: deb https://cli.github.com/packages stable main
+        key: https://cli.github.com/packages/githubcli-archive-keyring.gpg
+  roles:
+    - role: its_me.apt
+      apt_install_recommends: false
+      apt_packages:
+        - tree
+
+    - role: its_me.apt
+      apt_repo: github-cli
+      apt_packages:
+        - gh
+
+    - role: its_me.apt
+      apt_pin: hello=2.10*

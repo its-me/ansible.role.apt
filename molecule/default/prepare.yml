@@ -1,0 +1,12 @@
+---
+# apt molecule prepare
+
+
+- name: Prepare
+  hosts: all
+  tasks:
+    - name: Add legacy sources.list
+      ansible.builtin.copy:
+        content: "# legacy\n"
+        dest: /etc/apt/sources.list
+        mode: '0644'
