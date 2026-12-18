@@ -35,7 +35,8 @@
           - "'Suites: ' ~ ansible_facts['distribution_release'] ~ ' ' ~ ansible_facts['distribution_release'] ~ '-updates' in content[0]"
           - "'Suites: ' ~ ansible_facts['distribution_release'] ~ '-security' in content[0]"
           - "'APT::Install-Recommends \"false\";' in content[1]"
-          - content[2] == 'deb [signed-by=/etc/apt/keyrings/github-cli.gpg] https://cli.github.com/packages stable main'
+          - content[2] is search('(?m)^deb \[signed-by=/etc/apt/keyrings/github-cli.gpg\] https://cli.github.com/packages stable main$')
+          - content[2] is search('^# Ansible managed')
           - "'Pin: origin cli.github.com' in content[3] and 'Pin-Priority: 999' in content[3]"
           - "'Pin: version 2.10*' in content[4] and 'Pin-Priority: 1001' in content[4]"
           - not apt_verify_stat.results[0].stat.exists

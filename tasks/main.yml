@@ -23,8 +23,8 @@
   tags: ['apt', 'sources']
 
 - name: Add allow for expired key of release {{ ansible_facts['distribution_major_version'] }}
-  ansible.builtin.copy:
-    content: 'Acquire::Check-Valid-Until false;'
+  ansible.builtin.template:
+    src: etc/apt/apt.conf.d/99-allowexpired.j2
     dest: /etc/apt/apt.conf.d/99-allowexpired
     owner: root
     group: root
@@ -99,14 +99,8 @@
       tags: ['apt', 'transport']
 
     - name: Add repository {{ apt_repo }}
-      ansible.builtin.copy:
-        # add signed-by with the repository key, into existing [options] if any
-        content: >-
-          {{ ([apt_path] if apt_path is string else apt_path)
-          | map('regex_replace', '^(deb(?:-src)?)\s+\[(?!.*signed-by)', '\1 [signed-by=' ~ apt_key_file ~ ' ')
-          | map('regex_replace', '^(deb(?:-src)?)\s+(?!\[)', '\1 [signed-by=' ~ apt_key_file ~ '] ')
-          | join('\n') if apt_key | length > 0
-          else ([apt_path] if apt_path is string else apt_path) | join('\n') }}
+      ansible.builtin.template:
+        src: etc/apt/sources.list.d/repository.list.j2
         dest: '/etc/apt/sources.list.d/{{ apt_repo }}.list'
         owner: root
         group: root

@@ -1,0 +1,9 @@
+# {{ ansible_managed }}, last change: {{ template_mtime.strftime('%Y-%m-%d %H:%M:%S') }}
+{% for line in ([apt_path] if apt_path is string else apt_path) %}
+{%   if apt_key | length > 0 %}
+{# add signed-by with the repository key, into existing [options] if any #}
+{{ line | regex_replace('^(deb(?:-src)?)\s+\[(?!.*signed-by)', '\\1 [signed-by=' ~ apt_key_file ~ ' ') | regex_replace('^(deb(?:-src)?)\s+(?!\[)', '\\1 [signed-by=' ~ apt_key_file ~ '] ') }}
+{%   else %}
+{{ line }}
+{%   endif %}
+{% endfor %}
