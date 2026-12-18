@@ -46,13 +46,6 @@
   when: apt_install_recommends is defined or apt_install_suggests is defined
   tags: ['apt', 'recommends']
 
-- name: Remove settings for recommended and suggested packages with old name
-  ansible.builtin.file:
-    path: /etc/apt/apt.conf.d/99recommends
-    state: absent
-  become: true
-  tags: ['apt', 'recommends']
-
 
 ## add repo and key
 - name: Check apt_repo variable
