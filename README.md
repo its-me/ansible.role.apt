@@ -103,6 +103,12 @@ The Molecule scenario in `molecule/default` runs the role in an unprivileged Deb
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp ghcr.io/its-me/ansible:molecule test
 ```
 
+The scenario uses the `containers` driver, so it runs under Podman too, with the Podman socket mounted instead:
+
+```bash
+podman run --rm -v "$XDG_RUNTIME_DIR/podman/podman.sock:/run/podman/podman.sock" --security-opt label=disable -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp ghcr.io/its-me/ansible:molecule test
+```
+
 ## License
 
 [GPL-3.0-or-later](LICENSE)
